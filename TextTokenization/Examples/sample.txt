@@ -1,0 +1,2 @@
+Кот спит. Где кот и дом? Кто там? Это пример текста для проверки программы!
+The cat sleeps. Why did the cat run? This is a simple English example.

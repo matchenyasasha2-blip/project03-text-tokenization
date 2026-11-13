@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Text xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Sentences>
+    <Sentence>
+      <Tokens>
+        <Word Value="Кот" Prefix="" />
+        <Word Value="спит" Prefix=" " />
+        <Punctuation Value="." Prefix="" />
+      </Tokens>
+    </Sentence>
+    <Sentence>
+      <Tokens>
+        <Word Value="Где" Prefix=" " />
+        <Word Value="кот" Prefix=" " />
+        <Word Value="и" Prefix=" " />
+        <Word Value="дом" Prefix=" " />
+        <Punctuation Value="?" Prefix="" />
+      </Tokens>
+    </Sentence>
+    <Sentence>
+      <Tokens>
+        <Word Value="Кто" Prefix=" " />
+        <Word Value="там" Prefix=" " />
+        <Punctuation Value="?" Prefix="" />
+      </Tokens>
+    </Sentence>
+    <Sentence>
+      <Tokens>
+        <Word Value="Это" Prefix=" " />
+        <Word Value="пример" Prefix=" " />
+        <Word Value="текста" Prefix=" " />
+        <Word Value="для" Prefix=" " />
+        <Word Value="проверки" Prefix=" " />
+        <Word Value="программы" Prefix=" " />
+        <Punctuation Value="!" Prefix="" />
+      </Tokens>
+    </Sentence>
+    <Sentence>
+      <Tokens>
+        <Word Value="The" Prefix="&#xA;" />
+        <Word Value="cat" Prefix=" " />
+        <Word Value="sleeps" Prefix=" " />
+        <Punctuation Value="." Prefix="" />
+      </Tokens>
+    </Sentence>
+    <Sentence>
+      <Tokens>
+        <Word Value="Why" Prefix=" " />
+        <Word Value="did" Prefix=" " />
+        <Word Value="the" Prefix=" " />
+        <Word Value="cat" Prefix=" " />
+        <Word Value="run" Prefix=" " />
+        <Punctuation Value="?" Prefix="" />
+      </Tokens>
+    </Sentence>
+    <Sentence>
+      <Tokens>
+        <Word Value="This" Prefix=" " />
+        <Word Value="is" Prefix=" " />
+        <Word Value="a" Prefix=" " />
+        <Word Value="simple" Prefix=" " />
+        <Word Value="English" Prefix=" " />
+        <Word Value="example" Prefix=" " />
+        <Punctuation Value="." Prefix="" />
+      </Tokens>
+    </Sentence>
+  </Sentences>
+  <TrailingWhitespace>
+</TrailingWhitespace>
+</Text>
