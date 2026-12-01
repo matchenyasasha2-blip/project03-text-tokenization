@@ -17,7 +17,7 @@ public static class TextOperations
     public static Text RemoveConsonantWords(Text text, int length)
     {
         CheckLength(length);
-        return Remove(text, w => w.Length == length && w.Value.Length > 0 &&
+        return Remove(text, w => w.Length == length &&
             Consonants.Contains(char.ToLowerInvariant(w.Value[0])));
     }
     public static Text ReplaceWords(Text text, int sentenceIndex, int length, string replacement)
@@ -28,9 +28,20 @@ public static class TextOperations
             throw new ArgumentOutOfRangeException(nameof(sentenceIndex), "Нет предложения с таким номером.");
         var result = new StringBuilder();
         for (int i = 0; i < text.Sentences.Count; i++)
-            foreach (var token in text.Sentences[i].Tokens)
-                result.Append(token.Prefix).Append(i == sentenceIndex && token is Word w && w.Length == length
-                    ? replacement : token.Value);
+        {
+            var sentence = text.Sentences[i];
+            if (i != sentenceIndex)
+            {
+                result.Append(sentence.Render());
+                continue;
+            }
+
+            foreach (var part in sentence.Tokens)
+            {
+                var (value, prefix) = Sentence.ReadPart(part);
+                result.Append(prefix).Append(part is Word word && word.Length == length ? replacement : value);
+            }
+        }
         result.Append(text.TrailingWhitespace);
         // Подстрока может содержать пробелы и пунктуацию: заново строим корректные токены.
         return new TextParser().Parse(result.ToString());
@@ -51,12 +62,13 @@ public static class TextOperations
         foreach (var sentence in text.Sentences)
         {
             var copy = new Sentence();
-            foreach (var token in sentence.Tokens)
+            foreach (var part in sentence.Tokens)
             {
-                if (token is Word word && predicate(word)) continue;
-                string prefix = copy.Tokens.Count == 0 ? sentence.Tokens[0].Prefix : token.Prefix;
-                copy.Tokens.Add(token is Word
-                    ? new Word(token.Value, prefix) : new Punctuation(token.Value, prefix));
+                if (part is Word word && predicate(word)) continue;
+                var (value, prefix) = Sentence.ReadPart(part);
+                if (copy.Tokens.Count == 0)
+                    prefix = Sentence.ReadPart(sentence.Tokens[0]).Prefix;
+                copy.Tokens.Add(part is Word ? new Word(value, prefix) : new Punctuation(value, prefix));
             }
             if (copy.Tokens.Count > 0) result.Sentences.Add(copy);
         }

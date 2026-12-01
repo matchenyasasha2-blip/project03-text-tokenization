@@ -38,7 +38,7 @@ dotnet run --project TextTokenization.Tests
 
 ## Структура
 
-- `TextTokenization/Model/` — объектная модель Text, Sentence, Token, Word, Punctuation.
+- `TextTokenization/Model/` — объектная модель Text, Sentence, Word, Punctuation.
 - `TextTokenization/Services/TextParser.cs` — разбор по регулярному выражению, вариант 2 из задания.
 - `TextTokenization/Services/TextOperations.cs` — операции 1–6.
 - `TextTokenization/Services/XmlTextSerializer.cs` — операция 7 и обратное чтение XML.
@@ -62,7 +62,7 @@ dotnet run --project TextTokenization.Tests
 
 ## Правила разбора
 
-1. Text содержит коллекцию Sentence; Sentence содержит коллекцию Word и Punctuation. Общие поля токенов определяет абстрактный Token.
+1. Text содержит коллекцию Sentence. В Sentence хранятся слова (Word) и знаки препинания (Punctuation) в порядке появления.
 2. Слово состоит из букв или цифр; внутри допускаются дефис и апостроф: `по-русски`, `don't`. Длина слова — число букв и цифр, без дефисов и апострофов. Английская y считается согласной, русские ь и ъ не считаются согласными.
 3. Конец предложения — `.`, `!`, `?` или `…`; группы `?!`, `...` и закрывающие кавычки/скобки остаются с предыдущим предложением. Последний фрагмент без конечного знака тоже становится предложением.
 4. Используется учебный разбор: сокращения (`т. д.`, `Dr.`), URL и десятичные числа с точкой не распознаются специально и могут разделяться на предложения. Любой непробельный символ вне слова представлен Punctuation, в том числе тире и специальные символы.
@@ -77,10 +77,9 @@ dotnet run --project TextTokenization.Tests
 
 ```mermaid
 classDiagram
-    Token <|-- Word
-    Token <|-- Punctuation
     Text "1" *-- "0..*" Sentence
-    Sentence "1" *-- "0..*" Token
+    Sentence "1" *-- "0..*" Word
+    Sentence "1" *-- "0..*" Punctuation
     TextParser ..> Text : создаёт
     TextOperations ..> Text : обрабатывает
     XmlTextSerializer ..> Text : сохраняет и читает

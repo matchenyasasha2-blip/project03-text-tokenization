@@ -7,8 +7,8 @@ Console.OutputEncoding = Encoding.UTF8;
 try
 {
     var parser = new TextParser();
-    string examples = Path.Combine(AppContext.BaseDirectory, "Examples", "sample.txt");
-    Text text = parser.ParseFile(args.Length > 0 ? args[0] : examples);
+    string sourcePath = args.Length > 0 ? args[0] : Path.Combine(AppContext.BaseDirectory, "Examples", "sample.txt");
+    Text text = parser.ParseFile(sourcePath);
     string data = Path.Combine(AppContext.BaseDirectory, "Data");
     var stop = TextOperations.LoadStopWords(Path.Combine(data, "stopwords_ru.txt"), Path.Combine(data, "stopwords_en.txt"));
     if (args.Contains("--demo"))
@@ -46,7 +46,7 @@ try
                     text = TextOperations.ReplaceWords(text, index, length, Console.ReadLine() ?? ""); break;
                 case "6": text = TextOperations.RemoveStopWords(text, stop); break;
                 case "7": Console.WriteLine("Путь XML:"); XmlTextSerializer.Save(text, Console.ReadLine() ?? "result.xml"); Console.WriteLine("Сохранено."); break;
-                case "8": text = parser.ParseFile(args.Length > 0 ? args[0] : examples); break;
+                case "8": text = parser.ParseFile(sourcePath); break;
                 default: Console.WriteLine("Выберите пункт от 0 до 8."); break;
             }
         }
