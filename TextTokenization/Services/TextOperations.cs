@@ -17,7 +17,7 @@ public static class TextOperations
     public static Text RemoveConsonantWords(Text text, int length)
     {
         CheckLength(length);
-        return Remove(text, w => w.Length == length && w.Value.Length > 0 &&
+        return Remove(text, w => w.Length == length &&
             Consonants.Contains(char.ToLowerInvariant(w.Value[0])));
     }
     public static Text ReplaceWords(Text text, int sentenceIndex, int length, string replacement)
@@ -28,9 +28,20 @@ public static class TextOperations
             throw new ArgumentOutOfRangeException(nameof(sentenceIndex), "Нет предложения с таким номером.");
         var result = new StringBuilder();
         for (int i = 0; i < text.Sentences.Count; i++)
-            foreach (var token in text.Sentences[i].Tokens)
-                result.Append(token.Prefix).Append(i == sentenceIndex && token is Word w && w.Length == length
-                    ? replacement : token.Value);
+        {
+            var sentence = text.Sentences[i];
+            if (i != sentenceIndex)
+            {
+                result.Append(sentence.Render());
+                continue;
+            }
+
+            foreach (var token in sentence.Tokens)
+            {
+                string value = token is Word word && word.Length == length ? replacement : token.Value;
+                result.Append(token.Prefix).Append(value);
+            }
+        }
         result.Append(text.TrailingWhitespace);
         // Подстрока может содержать пробелы и пунктуацию: заново строим корректные токены.
         return new TextParser().Parse(result.ToString());

@@ -20,19 +20,26 @@ public sealed class TextParser
         foreach (Match match in Parts.Matches(source))
         {
             string value = match.Value;
-            if (char.IsWhiteSpace(value[0])) { whitespace += value; continue; }
+            if (char.IsWhiteSpace(value[0]))
+            {
+                whitespace = value;
+                continue;
+            }
+
+            bool isEnd = IsEnd(value);
             // Группы ?!, ..., а также закрывающие кавычки остаются в предложении.
-            if (ended && !IsEnd(value) && !IsClosing(value))
+            if (ended && !isEnd && !IsClosing(value))
             {
                 text.Sentences.Add(sentence);
                 sentence = new Sentence();
                 ended = false;
             }
-            Token token = char.IsLetterOrDigit(value[0])
-                ? new Word(value, whitespace) : new Punctuation(value, whitespace);
-            sentence.Tokens.Add(token);
+
+            sentence.Tokens.Add(char.IsLetterOrDigit(value[0])
+                ? new Word(value, whitespace)
+                : new Punctuation(value, whitespace));
             whitespace = "";
-            ended |= IsEnd(value);
+            ended |= isEnd;
         }
         if (sentence.Tokens.Count > 0) text.Sentences.Add(sentence);
         text.TrailingWhitespace = whitespace;
