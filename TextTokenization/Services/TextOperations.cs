@@ -36,10 +36,10 @@ public static class TextOperations
                 continue;
             }
 
-            foreach (var part in sentence.Tokens)
+            foreach (var token in sentence.Tokens)
             {
-                var (value, prefix) = Sentence.ReadPart(part);
-                result.Append(prefix).Append(part is Word word && word.Length == length ? replacement : value);
+                string value = token is Word word && word.Length == length ? replacement : token.Value;
+                result.Append(token.Prefix).Append(value);
             }
         }
         result.Append(text.TrailingWhitespace);
@@ -62,13 +62,12 @@ public static class TextOperations
         foreach (var sentence in text.Sentences)
         {
             var copy = new Sentence();
-            foreach (var part in sentence.Tokens)
+            foreach (var token in sentence.Tokens)
             {
-                if (part is Word word && predicate(word)) continue;
-                var (value, prefix) = Sentence.ReadPart(part);
-                if (copy.Tokens.Count == 0)
-                    prefix = Sentence.ReadPart(sentence.Tokens[0]).Prefix;
-                copy.Tokens.Add(part is Word ? new Word(value, prefix) : new Punctuation(value, prefix));
+                if (token is Word word && predicate(word)) continue;
+                string prefix = copy.Tokens.Count == 0 ? sentence.Tokens[0].Prefix : token.Prefix;
+                copy.Tokens.Add(token is Word
+                    ? new Word(token.Value, prefix) : new Punctuation(token.Value, prefix));
             }
             if (copy.Tokens.Count > 0) result.Sentences.Add(copy);
         }
