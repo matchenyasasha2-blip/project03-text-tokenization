@@ -28,12 +28,6 @@ dotnet run --project TextTokenization -- TextTokenization/Examples/sample.txt --
 
 Демонстрация применяет каждую операцию к исходному тексту отдельно; XML содержит исходный текст. В интерактивном режиме пункты 4–6 меняют текущий текст, пункт 7 сохраняет текущий результат, пункт 8 восстанавливает исходный. Нумерация предложений в меню начинается с 1.
 
-Проверки (консольный проект без тестовых библиотек; при ошибке ненулевой код завершения):
-
-```sh
-dotnet run --project TextTokenization.Tests
-```
-
 В Visual Studio можно открыть TextTokenization/TextTokenization.csproj.
 
 ## Структура
@@ -45,8 +39,6 @@ dotnet run --project TextTokenization.Tests
 - `TextTokenization/Program.cs` — консольное меню и демонстрация.
 - `TextTokenization/Data/` — оба оригинальных словаря из архива.
 - `TextTokenization/Examples/` — входной текст, результат демонстрации и пример XML.
-- `TextTokenization.Tests/` — 19 автоматических проверок.
-- `Отчет.docx` — анализ требований, ответственности классов и принятые решения.
 
 ## Соответствие требованиям
 
@@ -85,5 +77,3 @@ classDiagram
     TextOperations ..> Text : обрабатывает
     XmlTextSerializer ..> Text : сохраняет и читает
 ```
-
-Проверено сборкой и запуском на .NET SDK 8.0.428. Все 19 проверок пройдены.
