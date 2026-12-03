@@ -41,4 +41,26 @@ try { TextOperations.ReplaceWords(text, 100, 3, "x"); } catch (ArgumentOutOfRang
 Check(rejected, "Некорректный номер предложения");
 Check(text.ToString().StartsWith("  Кот"), "Операции не изменяют исходный объект");
 Check(TextOperations.RemoveConsonantWords(parser.Parse("Кот? Дом?"), 3).ToString() == "? ?", "Разделители предложений после удаления всех слов");
+
+var example = parser.Parse("""
+    Peter Piper picked a peck of pickled peppers. A peck of pickled
+    peppers Peter Piper picked. If Peter Piper picked a peck of
+    pickled peppers, where is the peck that Peter Piper picked?
+    """);
+var expectedConcordance = new[]
+{
+    ("a", 3, "1 2"), ("if", 1, "2"), ("is", 1, "3"), ("of", 3, "1 2"),
+    ("peck", 4, "1 2 3"), ("peppers", 3, "1 2 3"), ("peter", 4, "1 2 3"),
+    ("picked", 4, "1 2 3"), ("pickled", 3, "1 3"), ("piper", 4, "1 2 3"),
+    ("that", 1, "3"), ("the", 1, "3"), ("where", 1, "3")
+};
+var concordance = example.BuildConcordance()
+    .Select(entry => (entry.Word, entry.Count, string.Join(" ", entry.Lines)));
+Check(concordance.SequenceEqual(expectedConcordance), "Проект 04: конкорданс из примера задания");
+
+var cat = parser.Parse("\r\nКот кот!\r\n\n…\rКОТ").BuildConcordance().Single();
+Check(cat.Word == "кот" && cat.Count == 3 && cat.Lines.SequenceEqual(new[] { 2, 5 }),
+    "Проект 04: регистр, пустые строки, LF, CRLF и CR");
+Check(!parser.Parse("\n?!").BuildConcordance().Any(), "Проект 04: текст без слов");
+
 Console.WriteLine($"Всего успешно: {count}");

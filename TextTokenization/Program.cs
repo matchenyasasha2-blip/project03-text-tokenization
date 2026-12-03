@@ -60,7 +60,7 @@ static void RunMenu(Text text, TextParser parser, string sourcePath, IEnumerable
     const string menu = """
         1 — сортировка по словам; 2 — по длине; 3 — слова в вопросах;
         4 — удалить слова с согласной; 5 — заменить слова; 6 — удалить стоп-слова;
-        7 — сохранить XML; 8 — восстановить исходный текст; 0 — выход
+        7 — сохранить XML; 8 — восстановить исходный текст; 9 — конкорданс; 0 — выход
         """;
 
     while (true)
@@ -108,8 +108,13 @@ static void RunMenu(Text text, TextParser parser, string sourcePath, IEnumerable
                 case "8":
                     text = parser.ParseFile(sourcePath);
                     break;
+                case "9":
+                    Console.WriteLine("\nКонкорданс:");
+                    foreach (var (word, count, lines) in text.BuildConcordance())
+                        Console.WriteLine($"{word} — {count}: {string.Join(" ", lines)}");
+                    break;
                 default:
-                    Console.WriteLine("Выберите пункт от 0 до 8.");
+                    Console.WriteLine("Выберите пункт от 0 до 9.");
                     break;
             }
         }
